@@ -2,3 +2,7 @@ allowBuilds:
   esbuild: true
   msw: false
   sharp: true
+overrides:
+  # @starwind-ui/mcp pins zod ^3, which has GHSA-mrhx-c7xc-m3w5 (fixed only in 4.6.6).
+  # The MCP SDK accepts zod 3 or 4, so run the whole tree on the patched 4.x.
+  zod: ^4.6.6
